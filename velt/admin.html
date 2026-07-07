@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel admin — VELT</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#060B1C">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div id="authGate">
+  <div class="spinner"></div>
+  <span>Verificando acceso...</span>
+</div>
+
+<div id="panelReal" class="admin-layout" style="display:none;">
+  <aside class="admin-sidebar" id="adminSidebar">
+    <a href="index.html" class="brand"><span class="dot"></span>VELT</a>
+    <nav class="admin-nav">
+      <button data-sec="secResumen" class="active">Resumen</button>
+      <button data-sec="secServicios">Servicios y precios</button>
+      <button data-sec="secAyuda">Ayuda</button>
+    </nav>
+    <div class="admin-user">
+      Sesión iniciada como<br><strong id="adminUserEmail" class="mono" style="color:var(--text);"></strong>
+      <button class="btn btn-outline btn-block" id="btnLogout">Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <div>
+    <div class="admin-topbar">
+      <button id="adminMenuToggle" aria-label="Abrir menú">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <span class="brand" style="font-size:var(--fs-base);"><span class="dot"></span>VELT admin</span>
+      <span></span>
+    </div>
+
+    <main class="admin-main">
+      <section id="secResumen" class="admin-section activa">
+        <h2>Resumen</h2>
+        <p class="lead">Estado actual del catálogo de servicios publicado en el sitio.</p>
+
+        <div class="admin-cards">
+          <div class="admin-stat"><span>Productos cargados</span><strong id="statServicios">—</strong></div>
+          <div class="admin-stat"><span>Activos</span><strong id="statActivos">—</strong></div>
+          <div class="admin-stat"><span>Precio promedio</span><strong id="statPromedio">—</strong></div>
+          <div class="admin-stat"><span>Más económico</span><strong id="statEconomico" style="font-size:var(--fs-md);">—</strong></div>
+        </div>
+
+        <div class="seed-box" id="seedBox">
+          <p><strong>Todavía hay productos sin guardar en Firestore.</strong><br>Cargá los valores de ejemplo para arrancar y después editá lo que necesites desde "Servicios y precios".</p>
+          <button class="btn btn-primary" id="btnSeed">Cargar datos de ejemplo</button>
+        </div>
+      </section>
+
+      <section id="secServicios" class="admin-section">
+        <h2>Servicios y precios</h2>
+        <p class="lead">Editá el precio, la frase corta, las características, la recurrencia, el plan destacado y si está activo, agrupados por categoría (Webs, Marketing, CRM, Apps, Sistemas). Los cambios se reflejan en el sitio público al instante.</p>
+        <div id="listaServicios"></div>
+      </section>
+
+      <section id="secAyuda" class="admin-section">
+        <h2>Ayuda rápida</h2>
+        <p class="lead">Guía mínima para el día a día del panel.</p>
+        <div class="servicio-edit" style="cursor:default;">
+          <ul style="display:grid;gap:0.9rem;font-size:var(--fs-sm);color:var(--text-muted);list-style:disc;padding-left:1.2rem;">
+            <li>El precio que cargués acá es el que se muestra en grande en la tarjeta de ese plan, tanto en el home como en su página de categoría.</li>
+            <li>Las <strong>características</strong> (una por línea) son los ítems con tilde de cada plan — igual que en tus flyers de Instagram.</li>
+            <li>El switch <strong>"Más elegido"</strong> le pone a ese plan el borde brillante y el badge destacado. Conviene tener uno solo por categoría.</li>
+            <li>La <strong>recurrencia</strong> (pago único vs. mensual) afecta cómo se arma el mensaje de WhatsApp cuando el cliente pide presupuesto desde el carrito — los ítems mensuales se suman aparte de los de pago único.</li>
+            <li>Si desactivás un producto (switch en "activo"), la página pública muestra un aviso de "pausado" pero sigue siendo visitable.</li>
+            <li>El texto largo, las características (bullets) y las imágenes de cada página se editan directamente en el archivo HTML correspondiente — el panel admin controla lo que cambia seguido: precio, descripción corta, orden, recurrencia y estado.</li>
+            <li>Para agregar un producto completamente nuevo dentro de una categoría existente, pedime ayuda — hay que sumarlo al catálogo (`js/catalogo.js`) y, si es de Webs o Marketing, aparece automático en su página de categoría.</li>
+            <li>Los cambios se guardan en Firestore, así que se aplican para todas las personas que visiten el sitio, no solo en este navegador.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>
