@@ -1,6 +1,6 @@
 // Subí este número cada vez que hagas cambios importantes de CSS/JS
 // para forzar que los navegadores descarten el cache viejo.
-const CACHE_VERSION = 'velt-v4';
+const CACHE_VERSION = 'velt-v5';
 
 const ASSETS_ESTATICOS = [
   '/index.html',
