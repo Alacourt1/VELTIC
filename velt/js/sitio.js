@@ -59,7 +59,7 @@ if ('serviceWorker' in navigator) {
 const pista = document.querySelector('[data-pista]');
 const rubro = document.querySelector('form[data-ejemplos] [name=rubro]');
 if (pista && rubro) {
-  const demos = [[/past|tort|reposter|cupcake|panader|dulce/i, 'pasteleria', 'pastelerías'], [/caba[ñn]|hosped|aloj|hotel|hostel|posada|turis|temporad/i, 'cabanas', 'cabañas']];
+  const demos = [[/past|tort|reposter|cupcake|panader|dulce/i, 'pasteleria', 'pastelerías'], [/caba[ñn]|hosped|aloj|hotel|hostel|posada|turis|temporad/i, 'cabanas', 'cabañas'], [/kiosc|kiosk|almac|despens|drugst|polirr|autoserv/i, 'kiosco', 'kioscos']];
   rubro.addEventListener('input', () => {
     const d = demos.find(([r]) => r.test(rubro.value));
     pista.hidden = !d;

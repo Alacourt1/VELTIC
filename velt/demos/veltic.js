@@ -9,9 +9,10 @@ let cfg = {};
 let puesto = limpio(url.searchParams.get('n'));
 export const nombre = () => puesto || cfg.generico;
 const enlace = () => {
+  const sistema = Boolean(cfg.cosa);
   const t = puesto
-    ? `Hola Veltic! Probé la web para ${cfg.rubro} y la quiero para ${puesto}. ¿Cómo seguimos?`
-    : `Hola Veltic! Probé la web para ${cfg.rubro} y quiero una así para mi negocio. ¿Cómo seguimos?`;
+    ? `Hola Veltic! Probé ${cfg.cosa || 'la web para'} ${cfg.rubro} y ${sistema ? 'lo' : 'la'} quiero para ${puesto}. ¿Cómo seguimos?`
+    : `Hola Veltic! Probé ${cfg.cosa || 'la web para'} ${cfg.rubro} y quiero ${sistema ? 'uno' : 'una'} así para mi negocio. ¿Cómo seguimos?`;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 };
 
@@ -28,9 +29,9 @@ export function iniciar(opciones) {
   barra.className = 'vt';
   barra.setAttribute('aria-label', 'Demo de Veltic');
   barra.innerHTML = `<a class="vt-logo" href="/" aria-label="Ir a la web de Veltic">${V}</a>
-    <p><b>Esta web busca dueño.</b> <span>Es una demo para ${cfg.rubro}.</span></p>
-    <label><span>Probala con tu nombre</span><input type="text" maxlength="34" autocomplete="organization" enterkeyhint="done" placeholder="${cfg.pista}" aria-label="${cfg.pista}"></label>
-    <a class="vt-btn" data-quiero target="_blank" rel="noopener">La quiero</a>`;
+    <p><b>${cfg.frase || 'Esta web busca dueño.'}</b> <span>${cfg.bajada || `Es una demo para ${cfg.rubro}.`}</span></p>
+    <label><span>${cfg.invita || 'Probala con tu nombre'}</span><input type="text" maxlength="34" autocomplete="organization" enterkeyhint="done" placeholder="${cfg.pista}" aria-label="${cfg.pista}"></label>
+    <a class="vt-btn" data-quiero target="_blank" rel="noopener">${cfg.boton || 'La quiero'}</a>`;
   document.body.prepend(barra);
   const campo = barra.querySelector('input');
   campo.value = puesto;

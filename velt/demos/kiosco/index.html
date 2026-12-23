@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema para kioscos: ventas, stock y fiado | Demo de Veltic</title>
+<meta name="description" content="Probá el sistema para kioscos y almacenes que hicimos para La Eskina: cobrás, el stock baja solo, el fiado queda anotado y la caja se cierra a ciegas. Con datos de ejemplo.">
+<meta name="theme-color" content="#1D45FE">
+<meta property="og:title" content="Preguntale a tu kiosco."><meta property="og:description" content="Cuánto vendiste, qué falta, quién te debe. Probá el sistema de La Eskina con el nombre de tu kiosco."><meta property="og:image" content="https://veltic.netlify.app/demos/kiosco/img/compartir.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../veltic.css"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="sis">
+  <header class="lado">
+    <a class="marca" href="#vender" data-nombre>La Eskina</a>
+    <nav id="nav" aria-label="Secciones del sistema"></nav>
+    <div class="rol" role="group" aria-label="Entrar como"><span>Entraste como</span><div id="rol"></div></div>
+  </header>
+  <main id="vista" tabindex="-1"></main>
+</div>
+<nav class="tabs" id="tabs" aria-label="Secciones"></nav>
+<dialog class="hoja" id="hoja"></dialog>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px">El sistema necesita JavaScript para funcionar.</p></noscript>
+<script type="module" src="sistema.js"></script>
+</body></html>
