@@ -1,91 +1,48 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Panel admin — VELT</title>
+<title>Panel | Veltic</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#060B1C">
-<link rel="icon" href="img/favicon-32.png" sizes="32x32">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<meta name="theme-color" content="#0F3BFF">
+<link rel="icon" href="img/logo-v-azul.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/veltic.css">
+<link rel="stylesheet" href="css/panel.css">
 </head>
-<body>
-
-<div id="authGate">
-  <div class="spinner"></div>
-  <span>Verificando acceso...</span>
-</div>
-
-<div id="panelReal" class="admin-layout" style="display:none;">
-  <aside class="admin-sidebar" id="adminSidebar">
-    <a href="index.html" class="brand"><span class="dot"></span>VELT</a>
-    <nav class="admin-nav">
-      <button data-sec="secResumen" class="active">Resumen</button>
-      <button data-sec="secServicios">Servicios y precios</button>
-      <button data-sec="secAyuda">Ayuda</button>
-    </nav>
-    <div class="admin-user">
-      Sesión iniciada como<br><strong id="adminUserEmail" class="mono" style="color:var(--text);"></strong>
-      <button class="btn btn-outline btn-block" id="btnLogout">Cerrar sesión</button>
+<body class="panel-cuerpo">
+<div class="espera" id="espera">Entrando…</div>
+<div id="panel" hidden>
+  <header class="panel-cabeza"><div class="caja">
+    <a class="marca" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2445 604" role="img" aria-label="Veltic, ver la web"><path fill="#A9D4FF" d="M0 0H180L430 590H250Z"/><path fill="#FFFFFF" d="M500 0H680L430 590H250Z"/><g fill="#0F3BFF" transform="translate(680 0) rotate(112.965)"><rect x="70" y="-2" width="30" height="96"/><rect x="178" y="-2" width="30" height="62"/><rect x="286" y="-2" width="30" height="96"/><rect x="394" y="-2" width="30" height="62"/></g><path fill="#FFFFFF" d="M855 599.8Q775.8 599.8 718 575.8Q660.3 551.9 629.1 502.2Q598 452.4 598 375.2Q598 299.3 628.8 249.6Q659.6 199.9 715.4 175.3Q771.2 150.6 847.2 150.6Q925.8 150.6 981 174.5Q1036.3 198.3 1065.4 247.7Q1094.5 297 1094.5 374V403.1H755.3Q756 434.5 766.3 456.5Q776.6 478.4 798.3 489.5Q820 500.6 853.6 500.6Q875.4 500.6 891.8 495.7Q908.1 490.9 919.1 482.1Q930.1 473.4 935.5 461.5Q940.9 449.6 941 435.6H1094.2Q1094.2 474.4 1077.8 505.1Q1061.5 535.7 1030.4 556.8Q999.3 577.8 955 588.8Q910.8 599.8 855 599.8ZM756.2 326.2H935Q935 308.1 929.3 294.1Q923.7 280 913 270.1Q902.3 260.2 887.1 255Q871.9 249.9 852.9 249.9Q823 249.9 802.6 259.2Q782.3 268.5 771 285.5Q759.8 302.4 756.2 326.2ZM1156.5 590V0H1311.7V590ZM1578.6 599.8Q1532.2 599.8 1498.5 588.4Q1464.7 577.1 1446.7 550.8Q1428.7 524.5 1428.7 480.6V266.3H1363.8V160.4H1434.7L1467 31.8H1583.9V160.4H1680V266.3H1583.9V438.4Q1583.9 465.5 1594 479.7Q1604.2 493.9 1633.9 493.9H1680V585.2Q1668.1 589.2 1649.5 592.7Q1630.9 596.2 1611.9 598Q1593 599.8 1578.6 599.8ZM1738.5 106.9V0H1893.6V106.9ZM1738.5 590V160.4H1893.6V590ZM2204.6 599.8Q2128.8 599.8 2073.2 575.1Q2017.5 550.3 1986.9 500.4Q1956.3 450.5 1956.3 375.2Q1956.3 299.3 1987 249.3Q2017.7 199.4 2073.3 174.8Q2128.9 150.1 2204.6 150.1Q2255 150.1 2298.8 160.9Q2342.6 171.6 2375.6 193.8Q2408.7 216 2427 250.4Q2445.4 284.8 2445.4 331.9H2292.6Q2292.6 306.9 2282 290.1Q2271.4 273.3 2251.7 264.8Q2232 256.4 2204.4 256.4Q2172.3 256.4 2152.1 268.8Q2132 281.1 2122.5 304Q2113.1 327 2113.1 358.4V392.6Q2113.1 423.9 2122.9 446.6Q2132.7 469.4 2153.8 481.7Q2174.9 494 2208.6 494Q2237.1 494 2257.1 485.3Q2277.1 476.6 2288 459.3Q2298.9 442 2298.9 417.3H2445.4Q2445.4 464.4 2427 499.2Q2408.6 533.9 2375.8 556Q2342.9 578.2 2299 589Q2255 599.8 2204.6 599.8Z"/></svg></a>
+    <small id="cuenta"></small>
+    <a class="btn btn-blanco btn-chico" href="index.html" target="_blank" rel="noopener">Ver la web</a>
+    <button class="btn btn-linea btn-chico" id="salir" type="button">Salir</button>
+  </div></header>
+  <main class="caja">
+    <div class="solapas" role="tablist">
+      <button type="button" role="tab" aria-selected="true" aria-controls="hoja-planes">Planes y precios</button>
+      <button type="button" role="tab" aria-selected="false" aria-controls="hoja-quien">Quién soy</button>
     </div>
-  </aside>
-
-  <div>
-    <div class="admin-topbar">
-      <button id="adminMenuToggle" aria-label="Abrir menú">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-      </button>
-      <span class="brand" style="font-size:var(--fs-base);"><span class="dot"></span>VELT admin</span>
-      <span></span>
-    </div>
-
-    <main class="admin-main">
-      <section id="secResumen" class="admin-section activa">
-        <h2>Resumen</h2>
-        <p class="lead">Estado actual del catálogo de servicios publicado en el sitio.</p>
-
-        <div class="admin-cards">
-          <div class="admin-stat"><span>Productos cargados</span><strong id="statServicios">—</strong></div>
-          <div class="admin-stat"><span>Activos</span><strong id="statActivos">—</strong></div>
-          <div class="admin-stat"><span>Precio promedio</span><strong id="statPromedio">—</strong></div>
-          <div class="admin-stat"><span>Más económico</span><strong id="statEconomico" style="font-size:var(--fs-md);">—</strong></div>
-        </div>
-
-        <div class="seed-box" id="seedBox">
-          <p><strong>Todavía hay productos sin guardar en Firestore.</strong><br>Cargá los valores de ejemplo para arrancar y después editá lo que necesites desde "Servicios y precios".</p>
-          <button class="btn btn-primary" id="btnSeed">Cargar datos de ejemplo</button>
-        </div>
-      </section>
-
-      <section id="secServicios" class="admin-section">
-        <h2>Servicios y precios</h2>
-        <p class="lead">Editá el precio, la frase corta, las características, la recurrencia, el plan destacado y si está activo, agrupados por categoría (Webs, Marketing, CRM, Apps, Sistemas). Los cambios se reflejan en el sitio público al instante.</p>
-        <div id="listaServicios"></div>
-      </section>
-
-      <section id="secAyuda" class="admin-section">
-        <h2>Ayuda rápida</h2>
-        <p class="lead">Guía mínima para el día a día del panel.</p>
-        <div class="servicio-edit" style="cursor:default;">
-          <ul style="display:grid;gap:0.9rem;font-size:var(--fs-sm);color:var(--text-muted);list-style:disc;padding-left:1.2rem;">
-            <li>El precio que cargués acá es el que se muestra en grande en la tarjeta de ese plan, tanto en el home como en su página de categoría.</li>
-            <li>Las <strong>características</strong> (una por línea) son los ítems con tilde de cada plan — igual que en tus flyers de Instagram.</li>
-            <li>El switch <strong>"Más elegido"</strong> le pone a ese plan el borde brillante y el badge destacado. Conviene tener uno solo por categoría.</li>
-            <li>La <strong>recurrencia</strong> (pago único vs. mensual) afecta cómo se arma el mensaje de WhatsApp cuando el cliente pide presupuesto desde el carrito — los ítems mensuales se suman aparte de los de pago único.</li>
-            <li>Si desactivás un producto (switch en "activo"), la página pública muestra un aviso de "pausado" pero sigue siendo visitable.</li>
-            <li>El texto largo, las características (bullets) y las imágenes de cada página se editan directamente en el archivo HTML correspondiente — el panel admin controla lo que cambia seguido: precio, descripción corta, orden, recurrencia y estado.</li>
-            <li>Para agregar un producto completamente nuevo dentro de una categoría existente, pedime ayuda — hay que sumarlo al catálogo (`js/catalogo.js`) y, si es de Webs o Marketing, aparece automático en su página de categoría.</li>
-            <li>Los cambios se guardan en Firestore, así que se aplican para todas las personas que visiten el sitio, no solo en este navegador.</li>
-          </ul>
-        </div>
-      </section>
-    </main>
-  </div>
+    <section class="hoja" id="hoja-planes" role="tabpanel">
+      <h1>Planes y precios</h1>
+      <p>Tocá un plan para cambiarlo. Lo que guardes se ve en la web al instante.</p>
+      <div id="lista-planes"></div>
+    </section>
+    <section class="hoja" id="hoja-quien" role="tabpanel" hidden>
+      <h1>Quién soy</h1>
+      <p>Es la parte de la web donde te conocen. Mientras no haya fotos, se muestra solo el texto.</p>
+      <form id="form-quien">
+        <fieldset class="fotos"><legend class="campo" style="margin-bottom:10px;font-weight:640">Fotos</legend></fieldset>
+        <div class="campo"><label for="titulo">Título</label><input id="titulo" name="titulo" maxlength="60" required value="Hola, soy Agustín."></div>
+        <div class="campo"><label for="texto">Texto</label><textarea id="texto" name="texto" rows="9" maxlength="1500" required>Soy analista programador y vivo en Córdoba. Veltic es mi estudio: hacemos webs y sistemas a medida para negocios que atienden gente todos los días.
+Cuando escribís, te contesto yo. Soy el mismo que mira cómo trabaja tu negocio, arma la web, la programa y después te enseña a usarla. Por eso puedo pasarte un precio cerrado y cumplirlo.</textarea><small>Dejá un renglón vacío para separar los párrafos.</small></div>
+        <button class="btn btn-lleno" type="submit">Guardar</button>
+      </form>
+    </section>
+  </main>
 </div>
-
+<div class="pasaje" id="pasaje" role="status" aria-live="polite"></div>
 <script type="module" src="js/admin.js"></script>
 </body>
 </html>

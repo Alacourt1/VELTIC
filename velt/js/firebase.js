@@ -1,17 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
-// firebase.js — ÚNICA fuente de verdad de Firebase en todo el proyecto.
-// Ningún otro archivo debe importar directamente desde gstatic.com.
-// Configurado para el proyecto "velt-web".
+// firebase.js — única fuente de Firebase en todo el proyecto.
+// Ningún otro archivo importa directamente desde gstatic.com.
 // ═══════════════════════════════════════════════════════════════
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
 import {
-  getFirestore, collection, getDocs, getDoc, doc, setDoc, updateDoc,
+  getFirestore, collection, getDocs, getDoc, doc, setDoc, deleteDoc, query, where,
 } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-import {
-  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut,
-  sendPasswordResetEmail,
-} from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDEWrF9NFc_49R17kVlq_5yZrx7_hF9QE4",
@@ -23,25 +17,20 @@ const firebaseConfig = {
   measurementId: "G-QNVJ3Z5B42",
 };
 
-// Inicialización protegida: si algo falla, el sitio sigue funcionando
-// con los datos de respaldo en vez de romperse en silencio.
+// Si algo falla, el sitio sigue funcionando con los datos de respaldo.
 export let firebaseListo = false;
-let app, db, auth;
+export let app;
+export let db;
 
 try {
   app = initializeApp(firebaseConfig);
   db = getFirestore(app);
-  auth = getAuth(app);
   firebaseListo = true;
 } catch (err) {
-  console.error('[VELT] Error inicializando Firebase:', err);
+  console.error('[Veltic] Error al iniciar Firebase:', err);
 }
 
-export { db, auth };
-export {
-  collection, getDocs, getDoc, doc, setDoc, updateDoc,
-  signInWithEmailAndPassword, onAuthStateChanged, signOut, sendPasswordResetEmail,
-};
+export { collection, getDocs, getDoc, doc, setDoc, deleteDoc, query, where };
 
-// Email del único usuario admin autorizado a entrar al panel.
+// Email de la única persona que puede entrar al panel.
 export const ADMIN_EMAIL = "saveltic@gmail.com";

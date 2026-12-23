@@ -1,22 +1,16 @@
 {
   "id": "/index.html",
-  "name": "VELT — Software a medida",
-  "short_name": "VELT",
-  "description": "Sistemas, apps, CRM y sitios web a medida. Precios claros y contacto directo por WhatsApp.",
+  "name": "Veltic, webs y sistemas a medida",
+  "short_name": "Veltic",
+  "description": "Webs, tiendas online y sistemas a medida de tu negocio.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "minimal-ui"
-  ],
-  "background_color": "#060B1C",
-  "theme_color": "#060B1C",
-  "orientation": "portrait-primary",
+  "background_color": "#0F3BFF",
+  "theme_color": "#0F3BFF",
   "lang": "es-AR",
   "categories": [
-    "business",
-    "productivity"
+    "business"
   ],
   "icons": [
     {
@@ -26,16 +20,16 @@
       "purpose": "any"
     },
     {
-      "src": "img/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "img/icon-192-maskable.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
+    },
+    {
+      "src": "img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "img/icon-512-maskable.png",

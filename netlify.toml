@@ -1,0 +1,8 @@
+# La web está en la carpeta "velt". No necesita ningún paso de armado.
+[build]
+  publish = "velt"
+
+[[headers]]
+  for = "/service-worker.js"
+  [headers.values]
+    Cache-Control = "no-cache"

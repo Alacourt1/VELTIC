@@ -1,244 +1,216 @@
-import {
-  db, auth, firebaseListo, ADMIN_EMAIL,
-  collection, getDocs, doc, setDoc,
-  onAuthStateChanged, signOut,
-} from './firebase.js';
-import { $id, $qs, $qsa, crear } from './utils/dom.js';
-import { toast } from './utils/toast.js';
-import { formatearPrecio } from './utils/format.js';
-import { PRODUCTOS_FALLBACK, CATEGORIAS } from './catalogo.js';
+// Panel de Veltic: planes y precios + "Quién soy" (texto y fotos).
+import { db, firebaseListo, ADMIN_EMAIL, collection, getDocs, doc, getDoc, setDoc, deleteDoc, query, where } from './firebase.js';
+import { auth, onAuthStateChanged, signOut } from './sesion.js';
+import { PLANES, CATEGORIAS, porOrden } from './catalogo.js';
+import { DOC_QUIEN, FOTOS } from './quien.js';
+import { formatearPrecio, limpiar } from './utils/formato.js';
+import { achicarFoto } from './utils/foto.js';
 
-const authGate = $id('authGate');
-const panelReal = $id('panelReal');
+const $ = (s, c = document) => c.querySelector(s);
+const espera = $('#espera');
+const panel = $('#panel');
 
-function mostrarPanel(user) {
-  authGate.style.display = 'none';
-  panelReal.style.display = 'grid';
-  const userEl = $id('adminUserEmail');
-  if (userEl) userEl.textContent = user.email;
+let turno;
+function avisar(texto, mal = false) {
+  const p = $('#pasaje');
+  p.textContent = texto;
+  p.className = `pasaje visible${mal ? ' mal' : ''}`;
+  clearTimeout(turno);
+  turno = setTimeout(() => { p.className = 'pasaje'; }, 3600);
 }
 
-function gateMensaje(html) {
-  authGate.innerHTML = html;
-}
-
-// ─── Gate de autenticación ───
 if (!firebaseListo) {
-  gateMensaje(`
-    <div style="max-width:420px;text-align:center;padding:0 1.5rem;">
-      <p class="mono" style="color:var(--pink);margin-bottom:0.8rem;">Firebase todavía no está configurado</p>
-      <p style="color:var(--text-muted);font-size:var(--fs-sm);">
-        Completá <code class="mono">js/firebase.js</code> con los datos de tu proyecto de Firebase
-        y creá el usuario admin en Firebase Authentication. Revisá el README.md, sección 1 y 2.
-      </p>
-    </div>
-  `);
+  espera.textContent = 'No se pudo conectar con la base de datos. Recargá la página.';
 } else {
-  onAuthStateChanged(auth, (user) => {
-    if (!user || user.email !== ADMIN_EMAIL) {
-      signOut(auth).finally(() => { location.href = 'login.html'; });
+  onAuthStateChanged(auth, (persona) => {
+    if (!persona || persona.email !== ADMIN_EMAIL) {
+      signOut(auth).finally(() => { location.replace('login.html'); });
       return;
     }
-    mostrarPanel(user);
-    iniciarAdmin();
+    $('#cuenta').textContent = persona.email;
+    espera.hidden = true;
+    panel.hidden = false;
+    armarPlanes();
+    armarQuien();
   });
 }
 
-// ─── Sidebar / navegación entre secciones ───
-function iniciarNavAdmin() {
-  const botones = $qsa('.admin-nav button');
-  const secciones = $qsa('.admin-section');
-  botones.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      botones.forEach((b) => b.classList.remove('active'));
-      secciones.forEach((s) => s.classList.remove('activa'));
-      btn.classList.add('active');
-      $id(btn.dataset.sec).classList.add('activa');
-      $id('adminSidebar')?.classList.remove('abierto');
-    });
-  });
+$('#salir').addEventListener('click', () => signOut(auth).finally(() => location.replace('login.html')));
 
-  $id('adminMenuToggle')?.addEventListener('click', () => {
-    $id('adminSidebar')?.classList.toggle('abierto');
-  });
+const solapas = [...document.querySelectorAll('.solapas button')];
+solapas.forEach((b) => b.addEventListener('click', () => {
+  solapas.forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+  document.querySelectorAll('.hoja').forEach((h) => { h.hidden = h.id !== b.getAttribute('aria-controls'); });
+}));
 
-  $id('btnLogout')?.addEventListener('click', () => {
-    signOut(auth).finally(() => { location.href = 'login.html'; });
-  });
-}
-
-// ─── Carga de productos (Firestore + fallback) para edición ───
-async function cargarProductosAdmin() {
-  let remotos = {};
+/* ── Planes y precios ── */
+async function armarPlanes() {
+  const guardados = {};
   try {
-    const snap = await getDocs(collection(db, 'productos'));
-    snap.forEach((d) => { remotos[d.id] = d.data(); });
+    const snap = await getDocs(query(collection(db, 'productos'), where('categoria', 'in', Object.keys(CATEGORIAS))));
+    snap.forEach((d) => { guardados[d.id] = d.data(); });
   } catch (err) {
-    console.error('[VELT admin] Error leyendo Firestore:', err);
-    toast('No se pudo conectar con Firestore. Revisá las reglas de seguridad.', 'error');
+    console.error(err);
+    avisar('No pude leer los precios guardados. Revisá la conexión.', true);
   }
-
-  return PRODUCTOS_FALLBACK.map((base) => {
-    const remoto = remotos[base.id];
-    return remoto ? { ...base, ...remoto, id: base.id } : { ...base, _sinGuardar: true };
+  const planes = PLANES.map((p) => ({ ...p, ...(guardados[p.id] || {}), id: p.id }));
+  const caja = $('#lista-planes');
+  caja.innerHTML = '';
+  Object.entries(CATEGORIAS).forEach(([slug, cat]) => {
+    const h = document.createElement('h2');
+    h.textContent = cat.nombre;
+    caja.append(h, ...planes.filter((p) => p.categoria === slug).sort(porOrden).map(fichaPlan));
   });
 }
 
-function tarjetaEdicion(p) {
-  const cat = CATEGORIAS[p.categoria];
-  const el = crear('details', { clase: 'servicio-edit' });
-  el.innerHTML = `
-    <summary>
-      <span>${p.nombre} <span class="badge" style="margin-left:6px;">${cat.nombre}</span></span>
-      <span class="estado ${p.activo === false ? 'off' : 'on'}">${p.activo === false ? 'pausado' : 'activo'}</span>
-    </summary>
-    <form class="form-servicio" data-id="${p.id}" style="margin-top:1.4rem;">
-      <div class="campo">
-        <label>Nombre visible</label>
-        <input type="text" name="nombre" value="${p.nombre}" required>
-      </div>
-      <div class="campo">
-        <label>Frase corta (aparece debajo del nombre del plan)</label>
-        <input type="text" name="tagline" value="${(p.tagline || '').replace(/"/g, '&quot;')}" required>
-      </div>
-      <div class="campo">
-        <label>Características (una por línea)</label>
-        <textarea name="features" rows="6" required>${(p.features || []).join('\n')}</textarea>
-        <p class="ayuda">Cada línea se muestra como un ítem con tilde en la tarjeta del plan.</p>
-      </div>
-      <div class="switch-row">
-        <label class="switch">
-          <input type="checkbox" name="destacado" ${p.destacado ? 'checked' : ''}>
-          <span class="track"></span><span class="thumb"></span>
-        </label>
-        <span style="font-size:var(--fs-sm);color:var(--text-muted);">Marcar como "Más elegido" (borde brillante y badge)</span>
-      </div>
-      <div class="campo-row">
-        <div class="campo">
-          <label>Precio desde (ARS)</label>
-          <input type="number" name="precioDesde" min="0" step="1000" value="${p.precioDesde}" required>
-        </div>
-        <div class="campo">
-          <label>Orden dentro de ${cat.nombre}</label>
-          <input type="number" name="orden" min="1" step="1" value="${p.orden}" required>
-        </div>
-      </div>
-      <div class="campo">
-        <label>Recurrencia</label>
-        <select name="recurrencia" style="width:100%;padding:0.75em 0.9em;background:rgba(255,255,255,0.03);border:1px solid var(--border-strong);border-radius:var(--radius-sm);font-size:var(--fs-base);">
-          <option value="unico" ${p.recurrencia !== 'mensual' ? 'selected' : ''}>Pago único</option>
-          <option value="mensual" ${p.recurrencia === 'mensual' ? 'selected' : ''}>Mensual (recurrente)</option>
-        </select>
-      </div>
-      <div class="switch-row">
-        <label class="switch">
-          <input type="checkbox" name="activo" ${p.activo === false ? '' : 'checked'}>
-          <span class="track"></span><span class="thumb"></span>
-        </label>
-        <span style="font-size:var(--fs-sm);color:var(--text-muted);">Producto visible y ofrecido activamente</span>
-      </div>
-      <p style="font-size:var(--fs-xs);color:var(--text-dim);margin-bottom:1rem;">
-        Vista previa del precio: <strong class="mono" data-preview>${formatearPrecio(p.precioDesde)}</strong>
-      </p>
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Guardar cambios</button>
-        <a class="btn btn-outline" href="${p.pagina || cat.pagina}" target="_blank" rel="noopener">Ver página pública ↗</a>
-      </div>
-    </form>
-  `;
+function resumen(p) {
+  return `<strong>${limpiar(p.nombre)}</strong>${p.activo === false ? '<em>en pausa</em>' : ''}<b>${formatearPrecio(p.precioDesde)}${p.recurrencia === 'mensual' ? ' por mes' : ''}</b>`;
+}
 
-  const form = $qs('form', el);
-  const precioInput = $qs('input[name="precioDesde"]', form);
-  const preview = $qs('[data-preview]', form);
-  precioInput.addEventListener('input', () => {
-    preview.textContent = formatearPrecio(precioInput.value || 0);
-  });
-
+function fichaPlan(p) {
+  const d = document.createElement('details');
+  d.className = 'ficha';
+  d.innerHTML = `<summary>${resumen(p)}</summary>
+    <form>
+      <div class="dos">
+        <div class="campo"><label for="n-${p.id}">Nombre</label><input id="n-${p.id}" name="nombre" required maxlength="60" value="${limpiar(p.nombre)}"></div>
+        <div class="campo"><label for="m-${p.id}">Precio en pesos</label><input id="m-${p.id}" name="precioDesde" type="number" inputmode="numeric" min="0" step="1" required value="${Number(p.precioDesde)}"></div>
+      </div>
+      <div class="campo"><label for="t-${p.id}">Frase corta</label><input id="t-${p.id}" name="tagline" maxlength="140" value="${limpiar(p.tagline || '')}"></div>
+      <div class="campo"><label for="f-${p.id}">Qué incluye</label><textarea id="f-${p.id}" name="features" rows="${Math.max(5, (p.features || []).length + 1)}">${limpiar((p.features || []).join('\n'))}</textarea><small>Un renglón por cada cosa.</small></div>
+      <div class="dos">
+        <div class="campo"><label for="r-${p.id}">Cómo se paga</label><select id="r-${p.id}" name="recurrencia"><option value="unico"${p.recurrencia !== 'mensual' ? ' selected' : ''}>Un solo pago</option><option value="mensual"${p.recurrencia === 'mensual' ? ' selected' : ''}>Todos los meses</option></select></div>
+        <div class="campo"><label for="o-${p.id}">Orden en ${CATEGORIAS[p.categoria].nombre}</label><input id="o-${p.id}" name="orden" type="number" min="1" step="1" value="${Number(p.orden) || 1}"></div>
+      </div>
+      <label class="tilde"><input type="checkbox" name="destacado"${p.destacado ? ' checked' : ''}> Marcar como recomendado</label>
+      <label class="tilde"><input type="checkbox" name="activo"${p.activo === false ? '' : ' checked'}> Se está ofreciendo</label>
+      <button class="btn btn-lleno">Guardar</button>
+    </form>`;
+  const form = $('form', d);
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const fd = new FormData(form);
+    const f = new FormData(form);
     const datos = {
-      nombre: fd.get('nombre').trim(),
-      tagline: fd.get('tagline').trim(),
-      features: fd.get('features').split('\n').map((l) => l.trim()).filter(Boolean),
-      precioDesde: Number(fd.get('precioDesde')),
-      orden: Number(fd.get('orden')),
-      recurrencia: fd.get('recurrencia'),
-      activo: fd.get('activo') === 'on',
-      destacado: fd.get('destacado') === 'on',
+      nombre: f.get('nombre').trim(),
+      tagline: f.get('tagline').trim(),
+      features: f.get('features').split('\n').map((x) => x.trim()).filter(Boolean),
+      precioDesde: Number(f.get('precioDesde')),
+      orden: Number(f.get('orden')) || 1,
+      recurrencia: f.get('recurrencia'),
+      activo: f.has('activo'),
+      destacado: f.has('destacado'),
       categoria: p.categoria,
       icono: p.icono,
     };
-    const btn = $qs('button[type="submit"]', form);
-    btn.disabled = true;
-    btn.textContent = 'Guardando...';
+    const b = $('button', form);
+    b.disabled = true;
+    b.textContent = 'Guardando…';
     try {
       await setDoc(doc(db, 'productos', p.id), datos, { merge: true });
-      toast(`${datos.nombre} actualizado ✓`, 'ok');
-      const estadoEl = $qs('.estado', el);
-      estadoEl.textContent = datos.activo ? 'activo' : 'pausado';
-      estadoEl.className = `estado ${datos.activo ? 'on' : 'off'}`;
+      Object.assign(p, datos);
+      $('summary', d).innerHTML = resumen(p);
+      avisar(`${datos.nombre}: guardado`);
     } catch (err) {
       console.error(err);
-      toast('Error al guardar. Revisá las reglas de Firestore.', 'error');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Guardar cambios';
+      avisar('No se guardó. Volvé a intentar en un momento.', true);
     }
+    b.disabled = false;
+    b.textContent = 'Guardar';
   });
-
-  return el;
+  return d;
 }
 
-function renderStats(productos) {
-  const activos = productos.filter((p) => p.activo !== false).length;
-  const promedio = productos.reduce((acc, p) => acc + Number(p.precioDesde || 0), 0) / productos.length;
-  const masEconomico = productos.slice().sort((a, b) => a.precioDesde - b.precioDesde)[0];
+/* ── Quién soy ── */
+const fotos = {}; // id → { img, alt, cambio }
 
-  $id('statServicios').textContent = productos.length;
-  $id('statActivos').textContent = activos;
-  $id('statPromedio').textContent = formatearPrecio(Math.round(promedio));
-  $id('statEconomico').textContent = `${masEconomico.nombre} · ${formatearPrecio(masEconomico.precioDesde)}`;
+function pintarFoto(id) {
+  const caja = document.querySelector(`[data-foto="${id}"]`);
+  const marco = $('.marco', caja);
+  const f = fotos[id];
+  $('img', marco)?.remove();
+  marco.classList.toggle('con-foto', Boolean(f?.img));
+  if (f?.img) {
+    const img = new Image();
+    img.src = f.img;
+    img.alt = '';
+    marco.prepend(img);
+  }
+  $('[data-quitar]', caja).hidden = !f?.img;
 }
 
-async function iniciarAdmin() {
-  iniciarNavAdmin();
-  const productos = await cargarProductosAdmin();
-
-  const cont = $id('listaServicios');
-  cont.innerHTML = '';
-
-  Object.entries(CATEGORIAS).forEach(([slug, cat]) => {
-    const items = productos.filter((p) => p.categoria === slug).sort((a, b) => a.orden - b.orden);
-    if (!items.length) return;
-    const encabezado = crear('h3', {
-      clase: 'mono',
-      texto: cat.nombre,
-      attrs: { style: 'font-size:var(--fs-sm);text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);margin:1.6rem 0 0.8rem;' },
+async function armarQuien() {
+  const form = $('#form-quien');
+  FOTOS.forEach((id, i) => {
+    const caja = document.createElement('div');
+    caja.className = 'foto';
+    caja.dataset.foto = id;
+    caja.innerHTML = `<label class="marco"><span>${i ? 'Agregar otra foto' : 'Agregar tu foto principal'}</span><input type="file" accept="image/*" aria-label="Foto ${i + 1}"></label>
+      <input type="text" maxlength="120" placeholder="Qué se ve en la foto" aria-label="Descripción de la foto ${i + 1}">
+      <button type="button" class="enlace" data-quitar hidden>Quitar foto</button>`;
+    $('.fotos', form).append(caja);
+    fotos[id] = { img: '', alt: '', cambio: false };
+    $('input[type=file]', caja).addEventListener('change', async (e) => {
+      const archivo = e.target.files[0];
+      e.target.value = '';
+      if (!archivo) return;
+      try {
+        fotos[id].img = await achicarFoto(archivo);
+        fotos[id].cambio = true;
+        pintarFoto(id);
+      } catch (err) {
+        console.error(err);
+        avisar('No pude leer esa foto. Probá con un JPG o un PNG.', true);
+      }
     });
-    cont.appendChild(encabezado);
-    items.forEach((p) => cont.appendChild(tarjetaEdicion(p)));
+    $('input[type=text]', caja).addEventListener('input', (e) => { fotos[id].alt = e.target.value; fotos[id].cambio = true; });
+    $('[data-quitar]', caja).addEventListener('click', () => { fotos[id] = { img: '', alt: '', cambio: true }; $('input[type=text]', caja).value = ''; pintarFoto(id); });
   });
 
-  renderStats(productos);
+  try {
+    const d = await getDoc(doc(db, 'productos', DOC_QUIEN));
+    if (d.exists()) {
+      form.titulo.value = d.data().titulo || form.titulo.value;
+      form.texto.value = d.data().texto || form.texto.value;
+      await Promise.all((d.data().fotos || []).filter((id) => FOTOS.includes(id)).map(async (id) => {
+        const f = await getDoc(doc(db, 'productos', id));
+        if (!f.exists()) return;
+        fotos[id] = { img: f.data().img || '', alt: f.data().alt || '', cambio: false };
+        document.querySelector(`[data-foto="${id}"] input[type=text]`).value = fotos[id].alt;
+        pintarFoto(id);
+      }));
+    }
+  } catch (err) {
+    console.error(err);
+    avisar('No pude leer lo que tenías guardado en “Quién soy”.', true);
+  }
 
-  const hayNuevos = productos.some((p) => p._sinGuardar);
-  const seedBox = $id('seedBox');
-  if (seedBox) seedBox.style.display = hayNuevos ? 'block' : 'none';
-
-  $id('btnSeed')?.addEventListener('click', async () => {
-    const btn = $id('btnSeed');
-    btn.disabled = true;
-    btn.textContent = 'Cargando...';
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const b = $('button[type=submit]', form);
+    b.disabled = true;
+    b.textContent = 'Guardando…';
     try {
-      await Promise.all(PRODUCTOS_FALLBACK.map((p) => setDoc(doc(db, 'productos', p.id), p, { merge: true })));
-      toast('Datos de ejemplo cargados en Firestore ✓', 'ok');
-      location.reload();
+      for (const id of FOTOS) {
+        const f = fotos[id];
+        if (f.cambio && f.img) await setDoc(doc(db, 'productos', id), { categoria: 'sitio', img: f.img, alt: f.alt.trim() });
+      }
+      await setDoc(doc(db, 'productos', DOC_QUIEN), {
+        categoria: 'sitio',
+        titulo: form.titulo.value.trim(),
+        texto: form.texto.value.trim(),
+        fotos: FOTOS.filter((id) => fotos[id].img),
+      });
+      // Las fotos quitadas se borran al final, cuando la página ya no las usa.
+      for (const id of FOTOS) {
+        if (fotos[id].cambio && !fotos[id].img) await deleteDoc(doc(db, 'productos', id)).catch(() => {});
+        fotos[id].cambio = false;
+      }
+      avisar('Listo, ya se ve en la web');
     } catch (err) {
       console.error(err);
-      toast('No se pudo escribir en Firestore. Revisá las reglas de seguridad.', 'error');
-      btn.disabled = false;
-      btn.textContent = 'Cargar datos de ejemplo';
+      avisar('No se guardó. Volvé a intentar en un momento.', true);
     }
+    b.disabled = false;
+    b.textContent = 'Guardar';
   });
 }

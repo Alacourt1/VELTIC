@@ -1,78 +1,38 @@
-// Subí este número cada vez que hagas cambios importantes de CSS/JS
-// para forzar que los navegadores descarten el cache viejo.
-const CACHE_VERSION = 'velt-v5';
+// Subí este número cada vez que cambies la web, así los celulares toman lo nuevo.
+const VERSION = 'veltic-v7';
 
-const ASSETS_ESTATICOS = [
-  '/index.html',
-  '/landing-page.html',
-  '/webs.html',
-  '/marketing.html',
-  '/crm.html',
-  '/apps.html',
-  '/sistemas.html',
-  '/css/styles.css',
-  '/js/firebase.js',
-  '/js/catalogo.js',
-  '/js/carrito.js',
-  '/js/asesor.js',
-  '/js/pwa-install.js',
-  '/js/nav.js',
-  '/js/terminal.js',
-  '/js/utils/dom.js',
-  '/js/utils/format.js',
-  '/js/utils/toast.js',
-  '/js/utils/storage.js',
-  '/manifest.json',
-  '/img/icon-192.png',
-  '/img/icon-512.png',
-  '/img/icon-192-maskable.png',
-  '/img/icon-512-maskable.png',
+const BASE = [
+  '/', '/index.html', '/webs.html', '/css/veltic.css', '/fonts/archivo.woff2',
+  '/js/sitio.js', '/js/medida.js', '/js/catalogo.js', '/js/quien.js', '/js/firebase.js', '/js/utils/formato.js',
+  '/img/portada-cel.webp', '/manifest.json',
 ];
 
-self.addEventListener('install', (event) => {
+self.addEventListener('install', (e) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(ASSETS_ESTATICOS).catch(() => {}))
-  );
+  e.waitUntil(caches.open(VERSION).then((c) => Promise.allSettled(BASE.map((u) => c.add(u)))));
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((claves) =>
-      Promise.all(claves.filter((k) => k !== CACHE_VERSION).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil(caches.keys()
+    .then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
 
-// Estrategia: network-first para HTML (siempre la versión más nueva si hay conexión),
-// cache-first para el resto de los assets estáticos.
-self.addEventListener('fetch', (event) => {
-  const { request } = event;
-  if (request.method !== 'GET') return;
+// Páginas, estilos y código: primero la red, y el guardado solo si no hay conexión.
+// Imágenes y tipografía: primero lo guardado.
+self.addEventListener('fetch', (e) => {
+  const { request } = e;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== location.origin) return;
 
-  // No cachear llamadas a Firebase/Firestore ni a Google Fonts — deben ir siempre a red.
-  if (request.url.includes('firestore.googleapis.com') ||
-      request.url.includes('googleapis.com/identitytoolkit') ||
-      request.url.includes('fonts.googleapis.com') ||
-      request.url.includes('fonts.gstatic.com') ||
-      request.url.includes('gstatic.com/firebasejs')) {
-    return;
+  const guardar = (r) => {
+    if (r.ok) { const copia = r.clone(); caches.open(VERSION).then((c) => c.put(request, copia)); }
+    return r;
+  };
+
+  if (/\.(webp|png|jpg|svg|woff2)$/.test(url.pathname)) {
+    e.respondWith(caches.match(request).then((g) => g || fetch(request).then(guardar)));
+  } else {
+    e.respondWith(fetch(request).then(guardar).catch(() => caches.match(request).then((g) => g || caches.match('/index.html'))));
   }
-
-  if (request.mode === 'navigate' || request.headers.get('accept')?.includes('text/html')) {
-    event.respondWith(
-      fetch(request)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
-          return res;
-        })
-        .catch(() => caches.match(request))
-    );
-    return;
-  }
-
-  event.respondWith(
-    caches.match(request).then((cached) => cached || fetch(request))
-  );
 });
