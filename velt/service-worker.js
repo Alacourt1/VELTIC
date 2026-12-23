@@ -1,5 +1,5 @@
 // Subí este número cada vez que cambies la web, así los celulares toman lo nuevo.
-const VERSION = 'veltic-v11';
+const VERSION = 'veltic-v12';
 
 const BASE = [
   '/', '/index.html', '/webs.html', '/css/veltic.css', '/fonts/archivo.woff2',
