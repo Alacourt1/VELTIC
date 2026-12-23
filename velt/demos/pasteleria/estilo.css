@@ -68,3 +68,5 @@ footer{background:var(--cereza);color:#fff;padding:clamp(48px,6vw,84px) var(--m)
 @media (max-width:400px){fieldset span{font-size:13px}.red img{width:50px;height:50px}.ico img{width:56px;height:56px}.dos{grid-template-columns:1fr}}
 @media (max-width:960px) and (orientation:landscape){.mesa{height:70svh}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/*nav*/.cab nav a{white-space:nowrap}@media (max-width:1180px){.cab nav{display:none}}
