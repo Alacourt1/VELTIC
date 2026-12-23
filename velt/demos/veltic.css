@@ -1,0 +1,30 @@
+/* Barra y cierre de Veltic, iguales en todas las demos. Todo lleva el prefijo vt- para no tocar el diseño de cada una. */
+@font-face{font-family:VtArchivo;src:url(/fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+.vt{position:sticky;top:0;z-index:60;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:6px 18px;padding:9px clamp(14px,3vw,32px);background:#1D45FE;color:#fff;font:500 15px/1.3 VtArchivo,system-ui,sans-serif}
+.vt *{box-sizing:border-box}
+.vt-logo{display:flex;align-items:center;min-height:44px}.vt-logo svg{display:block;height:24px;width:auto}
+.vt p{margin:0;text-wrap:pretty}.vt p b{font-weight:760}
+.vt label{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.vt input{width:248px;height:44px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#0A1033;font:600 16px VtArchivo,system-ui,sans-serif}
+.vt input::placeholder{color:#5A6488;font-weight:500}
+.vt-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:99px;border:0;background:#0A1033;color:#fff;font:700 15px VtArchivo,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.vt-btn:hover{background:#000728}
+.vt :focus-visible,.vt-hoja :focus-visible{outline:3px solid #A9D4FF;outline-offset:2px}
+@media (max-width:900px){.vt{grid-template-columns:auto 1fr auto;padding-block:7px 10px}.vt p span{display:none}.vt label{grid-column:1/-1;grid-row:2}.vt>.vt-btn{grid-row:1;grid-column:3}.vt label span{display:none}.vt input{width:100%}.vt.corta label{display:none}.vt.corta{padding-block:4px}}
+@media (max-width:360px){.vt p{font-size:14px}.vt-btn{padding:0 14px}}
+
+/* Así te llega el pedido */
+.vt-hoja{width:min(100% - 28px,880px);max-height:calc(100dvh - 28px);padding:0;border:0;border-radius:22px;background:#1D45FE;color:#fff;font:500 17px/1.45 VtArchivo,system-ui,sans-serif;overflow:auto;overscroll-behavior:contain}
+.vt-hoja::backdrop{background:rgba(6,10,36,.66)}
+.vt-hoja *{box-sizing:border-box}
+.vt-dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,44px);padding:clamp(24px,4vw,46px);align-items:center}
+.vt-hoja .vt-txt h2{margin:0;font-family:VtArchivo,system-ui,sans-serif;color:#fff;font-size:clamp(38px,5.4vw,60px);line-height:.92;font-weight:880;font-stretch:66%;letter-spacing:-.012em;text-wrap:balance}
+.vt-hoja p{margin:14px 0 0;text-wrap:pretty}
+.vt-acc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.vt-acc .vt-btn{min-height:52px;padding:0 24px;font-size:17px}.vt-acc .vt-blanco{background:#fff;color:#1D45FE}.vt-acc .vt-blanco:hover{background:#E4EAFF}
+.vt-acc .vt-hueco{background:none;box-shadow:inset 0 0 0 2px #fff}.vt-acc .vt-hueco:hover{background:rgba(255,255,255,.14)}
+.vt-msj{position:relative;margin:0;padding:18px 20px 30px;border-radius:4px 18px 18px 18px;background:#fff;color:#0A1033;font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 18px 40px -18px rgba(4,10,60,.7)}
+.vt-msj b{font-weight:760}.vt-msj time{position:absolute;right:16px;bottom:9px;font-size:12px;color:#5A6488}
+.vt-chico{font-size:14px;opacity:.9}
+@media (max-width:720px){.vt-dos{grid-template-columns:1fr;gap:22px;padding:26px 20px 24px}.vt-msj{order:2}.vt-txt{display:contents}.vt-txt h2{order:1}.vt-txt p{order:3;margin:0}.vt-acc{order:4;margin:0}.vt-acc .vt-btn{width:100%}}
+@media (prefers-reduced-motion:no-preference){.vt-hoja[open]{animation:vt-sube .32s cubic-bezier(.2,.9,.25,1)}@keyframes vt-sube{from{transform:translateY(28px);opacity:0}}}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página web para pastelerías: armá tu torta | Demo de Veltic</title>
+<meta name="description" content="Demo de una web para pastelerías: la clienta arma la torta, ve el precio al instante y el pedido llega armado al WhatsApp. Probala con el nombre de tu negocio.">
+<meta name="theme-color" content="#1D45FE">
+<meta property="og:title" content="Esta web busca dueño. ¿Tenés una pastelería?"><meta property="og:description" content="Armá la torta, mirá el precio y probala con el nombre de tu negocio."><meta property="og:image" content="https://veltic.netlify.app/demos/pasteleria/img/compartir.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="preload" href="caprasimo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../veltic.css"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="cab"><a class="marca" href="#armar" data-nombre>Tu pastelería</a>
+  <nav aria-label="Secciones"><a href="#armar">Armá tu torta</a><a href="#vidriera">Vidriera</a><a href="#pedir">Cómo pedir</a></nav></header>
+<main>
+<section class="armar" id="armar">
+  <h1>Armá tu torta y mirá el precio.</h1>
+  <div class="mesa"><div class="torta" id="torta" role="img" aria-label="Torta">
+    <div class="capa"><img src="img/plato.webp" alt="" width="960" height="960"></div>
+    <div class="pila" id="pila"><div class="capa" id="c-cuerpo"></div><div class="capa" id="c-corte"></div><div class="capa" id="c-cartel"></div><div class="cartel" id="cartel"><span></span></div><div class="capa" id="c-arriba"></div></div>
+  </div></div>
+  <form class="comanda" id="comanda" novalidate>
+    <fieldset class="tam"><legend>¿Para cuántos es?</legend>
+      <label><input type="radio" name="porciones" value="10"><span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40h48M18 40V25h28v15M18 31c4 3 5-2 9 0s5 3 9 0 6 1 10 0M32 25v-6"/></svg><b>10</b> porciones</span></label>
+      <label><input type="radio" name="porciones" value="20" checked><span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 40h56M11 40V23h42v17M11 30c5 4 7-2 11 0s6 4 11 0 6-2 10 0 6 1 10 0M32 23v-7"/></svg><b>20</b> porciones</span></label>
+      <label><input type="radio" name="porciones" value="40"><span><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M4 42h56M10 42V27h44v15M10 33c5 4 7-2 12 0s6 4 11 0 6-2 10 0 7 1 11 0M20 27V14h24v13M20 19c4 3 5-1 8 0s5 3 8 0 5 1 8 0M32 14V8"/></svg><b>40</b> porciones</span></label></fieldset>
+    <fieldset class="red"><legend>Cobertura</legend>
+      <label><input type="radio" name="cobertura" value="frutilla" checked><span><img src="img/m-frutilla.webp" alt="" width="120" height="120">Frutilla</span></label>
+      <label><input type="radio" name="cobertura" value="crema"><span><img src="img/m-crema.webp" alt="" width="120" height="120">Vainilla</span></label>
+      <label><input type="radio" name="cobertura" value="chocolate"><span><img src="img/m-chocolate.webp" alt="" width="120" height="120">Chocolate</span></label>
+      <label><input type="radio" name="cobertura" value="pistacho"><span><img src="img/m-pistacho.webp" alt="" width="120" height="120">Pistacho</span></label></fieldset>
+    <fieldset class="taj"><legend>Relleno</legend>
+      <label><input type="radio" name="relleno" value="dulce" checked><span><img src="img/r-dulce.webp" alt="" width="200" height="132">Dulce de leche</span></label>
+      <label><input type="radio" name="relleno" value="frutilla"><span><img src="img/r-frutilla.webp" alt="" width="200" height="132">Crema y frutillas</span></label>
+      <label><input type="radio" name="relleno" value="chocolate"><span><img src="img/r-chocolate.webp" alt="" width="200" height="132">Ganache</span></label>
+      <label><input type="radio" name="relleno" value="limon"><span><img src="img/r-limon.webp" alt="" width="200" height="132">Limón y crema</span></label></fieldset>
+    <fieldset class="ico"><legend>Arriba</legend>
+      <label><input type="radio" name="arriba" value="frutillas" checked><span><img src="img/i-frutillas.webp" alt="" width="160" height="160">Frutillas</span></label>
+      <label><input type="radio" name="arriba" value="macarons"><span><img src="img/i-macarons.webp" alt="" width="160" height="160">Macarons</span></label>
+      <label><input type="radio" name="arriba" value="bombones"><span><img src="img/i-bombones.webp" alt="" width="160" height="160">Bombones</span></label>
+      <label><input type="radio" name="arriba" value="granas"><span><img src="img/i-granas.webp" alt="" width="160" height="160">Granas</span></label></fieldset>
+    <div class="dos"><label class="campo">Cartelito<input type="text" name="cartel" maxlength="26" value="Feliz cumple, Juana" autocomplete="off"></label>
+      <label class="campo">¿Para qué día?<input type="date" name="dia" required></label></div>
+  </form>
+  <div class="total" id="total"><p><span id="que">Tu torta</span><output id="precio" aria-live="polite">$0</output></p><button type="button" id="pedir-ya">Pedirla por WhatsApp</button></div>
+</section>
+
+<section class="vidriera" id="vidriera"><h2>Y para llevar hoy</h2>
+  <ul class="estante" id="estante">
+    <li><img src="img/p-chocotorta.webp" alt="Chocotorta cuadrada con capas de dulce de leche" width="640" height="560" loading="lazy"><div class="tarjeta"><h3>Chocotorta</h3><p>Entera, 12 porciones</p><strong>$26.000</strong><button type="button" data-p="Chocotorta entera" data-v="26000">Sumar</button></div></li>
+    <li><img src="img/p-alfajores.webp" alt="Alfajores de maicena con coco, apilados" width="640" height="560" loading="lazy"><div class="tarjeta"><h3>Alfajores de maicena</h3><p>La docena</p><strong>$14.500</strong><button type="button" data-p="Docena de alfajores de maicena" data-v="14500">Sumar</button></div></li>
+    <li><img src="img/p-cupcakes.webp" alt="Tres cupcakes con crema de distintos sabores" width="640" height="560" loading="lazy"><div class="tarjeta"><h3>Cupcakes</h3><p>Media docena</p><strong>$15.000</strong><button type="button" data-p="Media docena de cupcakes" data-v="15000">Sumar</button></div></li>
+    <li><img src="img/p-macarons.webp" alt="Macarons de colores en fila" width="640" height="560" loading="lazy"><div class="tarjeta"><h3>Macarons</h3><p>Caja de 6</p><strong>$13.000</strong><button type="button" data-p="Caja de 6 macarons" data-v="13000">Sumar</button></div></li>
+  </ul></section>
+
+<section class="pedir" id="pedir"><h2>Cómo pedir</h2>
+  <div class="reglas"><p><b>Con 48 horas.</b> Así la hacemos fresca para tu día.</p><p><b>Con la mitad de seña.</b> Tu fecha queda reservada.</p><p><b>La retirás o te la llevamos.</b> El envío lo coordinamos por WhatsApp.</p></div>
+  <p class="lugar">Acá van tu dirección, tus horarios y el mapa para llegar.</p></section>
+</main>
+<footer><p><b data-nombre>Tu pastelería</b></p><p>Los productos, los precios y los textos son de ejemplo. En la tuya van los tuyos, y los cambiás desde tu panel.</p><a class="btn" data-quiero target="_blank" rel="noopener" href="https://wa.me/5493515460263">Quiero esta web</a><p class="firma">Demo hecha a medida por <a href="/">Veltic</a>.</p></footer>
+<script type="module" src="torta.js"></script>
+</body></html>

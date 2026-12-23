@@ -54,3 +54,15 @@ if (document.readyState === 'complete') pedir(); else addEventListener('load', p
 if ('serviceWorker' in navigator) {
   addEventListener('load', () => navigator.serviceWorker.register('service-worker.js').catch(() => {}));
 }
+
+// Si el rubro que escriben ya tiene demo, se la ofrece ahí mismo
+const pista = document.querySelector('[data-pista]');
+const rubro = document.querySelector('form[data-ejemplos] [name=rubro]');
+if (pista && rubro) {
+  const demos = [[/past|tort|reposter|cupcake|panader|dulce/i, 'pasteleria', 'pastelerías'], [/caba[ñn]|hosped|aloj|hotel|hostel|posada|turis|temporad/i, 'cabanas', 'cabañas']];
+  rubro.addEventListener('input', () => {
+    const d = demos.find(([r]) => r.test(rubro.value));
+    pista.hidden = !d;
+    if (d) { const a = pista.querySelector('a'); a.href = `/demos/${d[1]}/`; a.textContent = `Hay una demo para ${d[2]}. Probala.`; }
+  });
+}

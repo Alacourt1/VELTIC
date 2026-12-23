@@ -45,6 +45,7 @@
           <button class="btn btn-blanco" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20Zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1s-.6.8-.8 1c-.1.2-.3.2-.5.1-1.4-.7-2.4-1.3-3.3-2.8-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4-.1-.1-.5-1.2-.7-1.7-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.1 1.7 2.6 4.1 3.6.6.2 1 .4 1.4.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1-.1-.1-.2-.2-.4-.3Z"/></svg>Pedirla por WhatsApp</button>
           <a class="btn btn-linea" href="#precios">Ver precios</a>
         </div>
+        <p class="pista" data-pista hidden><a href="#demos">Hay una demo para tu rubro. Probala.</a></p>
       </form>
     </div>
     <picture class="portada-img"><source media="(min-width:900px)" srcset="img/portada.webp" width="2400" height="1350"><img src="img/portada-cel.webp" alt="Tres celulares con webs hechas por Veltic, medidos por una cinta métrica" width="1080" height="1010" fetchpriority="high"></picture>
@@ -95,6 +96,31 @@
         <picture><source media="(min-width:900px)" srcset="img/eskina.webp" width="1640" height="835"><img src="img/eskina-cel.webp" alt="Dos pantallas con el sistema de La Eskina: la venta y el control de stock, con datos de ejemplo" width="900" height="860" loading="lazy" decoding="async"></picture>
       </div>
     </article>
+  </section>
+  <section class="buscan" id="demos">
+    <div class="caja">
+      <h2>Estas buscan dueño.</h2>
+      <p class="bajada">Son webs de muestra que funcionan de verdad. Escribí el nombre de tu negocio y usala como si ya fuera tuya.</p>
+    </div>
+    <div class="demos">
+      <form class="demo d-past" action="/demos/pasteleria/" method="get">
+        <img src="img/demo-pasteleria.webp" alt="Torta de frutilla con un cartel que dice Feliz cumple, Juana" width="900" height="668" loading="lazy" decoding="async">
+        <div class="demo-txt">
+          <h3>¿Tenés una pastelería?</h3>
+          <p>Tus clientes arman la torta, ven el precio y el pedido te llega armado.</p>
+          <label for="demo-pasteleria">Probala con tu nombre</label>
+          <div class="demo-campo"><input id="demo-pasteleria" name="n" type="text" maxlength="40" placeholder="Ej.: Dulce Ana" autocomplete="off" enterkeyhint="go"><button class="btn" type="submit">Probarla</button></div>
+        </div>
+      </form><form class="demo d-cab" action="/demos/cabanas/" method="get">
+        <img src="img/demo-cabanas.webp" alt="Tres cabañas de noche, con la del medio iluminada" width="1280" height="1000" loading="lazy" decoding="async">
+        <div class="demo-txt">
+          <h3>¿Tenés cabañas?</h3>
+          <p>Tus huéspedes eligen las noches, ven cuánto sale y te llega la reserva.</p>
+          <label for="demo-cabanas">Probala con tu nombre</label>
+          <div class="demo-campo"><input id="demo-cabanas" name="n" type="text" maxlength="40" placeholder="Ej.: Cabañas del Sol" autocomplete="off" enterkeyhint="go"><button class="btn" type="submit">Probarla</button></div>
+        </div>
+      </form>
+    </div>
   </section>
   <section class="precios seccion" id="precios">
     <div class="caja">
