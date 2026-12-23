@@ -26,6 +26,19 @@ if (fijo && 'IntersectionObserver' in window) {
   tapas.forEach((t) => ojo.observe(t));
 }
 
+// La hoja del acuerdo se firma cuando aparece en pantalla.
+const hoja = document.querySelector('[data-firma]');
+if (hoja && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  hoja.classList.add('por-firmar');
+  const mira = new IntersectionObserver(([m]) => {
+    if (!m.isIntersecting) return;
+    mira.disconnect();
+    hoja.classList.add('firmada');
+    requestAnimationFrame(() => hoja.classList.remove('por-firmar'));
+  }, { threshold: 0.35 });
+  mira.observe(hoja);
+}
+
 // Los datos del panel se piden después de mostrar la página.
 const pedir = async () => {
   const { pintarPlanes } = await import('./catalogo.js');
