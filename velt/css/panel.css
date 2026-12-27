@@ -23,7 +23,9 @@
 .solapas { display: flex; gap: 6px; padding-block: 22px 0; overflow-x: auto; }
 .solapas button { flex: none; padding: 11px 18px; border: 0; border-radius: 999px; background: transparent; font-weight: 660; cursor: pointer; }
 .solapas button[aria-selected=true] { background: var(--tinta); color: var(--blanco); }
-.hoja { padding-block: 26px 90px; }
+/* En el panel la hoja va derecha: la inclinada es solo la del acuerdo, en la portada. */
+.hoja { padding: 26px 0 90px; transform: none; }
+.hoja::before, .hoja::after { content: none; }
 .hoja[hidden] { display: none; }
 .hoja > h1 { font-size: clamp(38px, 5vw, 58px); }
 .hoja > p { max-width: 40em; margin: 12px 0 26px; }
@@ -38,7 +40,7 @@
 .hoja > form { max-width: 760px; padding: 26px clamp(18px, 3vw, 34px) 30px; border: 1px solid var(--linea); border-radius: 8px; background: var(--blanco); }
 .dos { display: grid; gap: 0 18px; }
 @media (min-width: 640px) { .dos { grid-template-columns: 1fr 1fr; } }
-.tilde { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-weight: 560; cursor: pointer; }
+.tilde { display: flex; align-items: center; gap: 12px; width: auto; height: auto; margin: 0 0 16px; font-weight: 560; cursor: pointer; }
 .tilde input { width: 22px; height: 22px; accent-color: var(--azul); }
 .fotos { display: grid; gap: 14px; border: 0; margin: 0 0 18px; padding: 0; min-width: 0; }
 @media (min-width: 640px) { .fotos { grid-template-columns: repeat(3, 1fr); } }
