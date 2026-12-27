@@ -211,6 +211,8 @@ h3 { font-size: clamp(30px, 3vw, 44px); line-height: 1; }
 .plan li { position: relative; padding-left: 28px; line-height: 1.38; }
 .plan li::before { content: ''; position: absolute; left: 2px; top: .3em; width: 7px; height: 13px; border: solid var(--azul); border-width: 0 3px 3px 0; transform: rotate(42deg); }
 .plan .btn { margin-top: auto; }
+.plan-ej { align-self: center; margin-top: 12px; padding: 10px 8px; color: var(--azul); font-weight: 700; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.plan-ej:hover { text-decoration-thickness: 3px; }
 .plan-sello { align-self: flex-start; margin-bottom: 14px; padding: 4px 12px 5px; border: 3px solid var(--sello); border-radius: 8px; color: var(--sello); font-stretch: 76%; font-weight: 820; font-size: .92em; line-height: 1.1; transform: rotate(-3deg); }
 @media (min-width: 900px) {
   .planes { grid-template-columns: repeat(3, minmax(0, 1fr)); }

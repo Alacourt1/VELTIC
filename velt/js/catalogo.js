@@ -13,7 +13,7 @@ export const CATEGORIAS = {
 export const PLANES = [
   {"id": "webs-basico", "categoria": "webs", "orden": 1, "icono": "basico", "nombre": "Landing básica", "recurrencia": "unico", "precioDesde": 40000, "tagline": "Una página hecha a medida para que te encuentren y te escriban.", "features": ["Diseño hecho a medida de tu negocio, sin plantillas", "Botón de WhatsApp y formulario de contacto", "Se ve perfecta en celular y computadora", "Hosting anual incluido", "Entrega en 3 a 7 días"], "destacado": false, "activo": true},
   {"id": "webs-estandar", "categoria": "webs", "orden": 2, "icono": "estandar", "nombre": "Web completa", "recurrencia": "unico", "precioDesde": 70000, "tagline": "Menú, catálogo y tu propio panel, hechos a medida de tu negocio.", "features": ["Todo lo de la landing básica", "Menú de navegación a medida", "Catálogo de productos o servicios", "Hasta 5 secciones", "Panel de administrador para cambiar textos, fotos y precios vos mismo", "Google Maps, redes y WhatsApp integrados", "Hosting anual incluido"], "destacado": false, "activo": true},
-  {"id": "webs-premium", "categoria": "webs", "orden": 3, "icono": "premium", "nombre": "E-commerce completo", "recurrencia": "unico", "precioDesde": 100000, "tagline": "Tu tienda online a medida: catálogo, carrito, usuarios y administración.", "features": ["Todo lo de la web completa", "Carrito y pedidos directo a tu WhatsApp", "Cuentas de usuario para tus clientes", "App instalable en el celular (PWA)", "Panel con ventas, stock, gastos y proveedores", "Marketing para promocionarla en tus redes"], "destacado": true, "activo": true},
+  {"id": "webs-premium", "categoria": "webs", "orden": 3, "icono": "premium", "nombre": "E-commerce completo", "recurrencia": "unico", "precioDesde": 100000, "tagline": "Tu tienda online a medida: catálogo, carrito, usuarios y administración.", "features": ["Todo lo de la web completa", "Carrito y pedidos directo a tu WhatsApp", "Cuentas de usuario para tus clientes", "Gratis: el botón para bajarla como app en el celular", "Panel de administrador con ventas, stock, gastos y proveedores", "Marketing para promocionarla en tus redes"], "destacado": true, "activo": true},
   {"id": "marketing-basico", "categoria": "marketing", "orden": 1, "icono": "basico", "nombre": "Plan básico", "recurrencia": "mensual", "precioDesde": 30000, "tagline": "Ideal para emprendedores que están empezando.", "features": ["10 publicaciones al mes", "1 reel al mes", "Estrategia personalizada", "Reporte mensual de resultados"], "destacado": false, "activo": true},
   {"id": "marketing-estandar", "categoria": "marketing", "orden": 2, "icono": "estandar", "nombre": "Plan estándar", "recurrencia": "mensual", "precioDesde": 60000, "tagline": "Para marcas que quieren crecer y posicionarse.", "features": ["15 publicaciones al mes", "3 reels al mes", "Apoyo de infraestructura de marketing", "Rediseño de la página", "Reporte mensual de resultados"], "destacado": true, "activo": true},
   {"id": "marketing-premium", "categoria": "marketing", "orden": 3, "icono": "premium", "nombre": "Plan premium", "recurrencia": "mensual", "precioDesde": 90000, "tagline": "Solución completa para marcas que quieren liderar su mercado.", "features": ["25 publicaciones al mes", "5 reels al mes", "Rediseño de la página", "Web simple para promocionar tu marca", "Reporte y optimización continua"], "destacado": false, "activo": true},
@@ -42,6 +42,9 @@ export async function obtenerPlanes() {
 
 export const porOrden = (a, b) => (a.orden ?? 99) - (b.orden ?? 99);
 
+// Una web de muestra para cada precio
+const EJEMPLOS = { 'webs-basico': ['/demos/carpinteria/', 'Ver un ejemplo'], 'webs-estandar': ['/demos/remeras/', 'Ver un ejemplo'], 'webs-premium': ['index.html#trabajos', 'Ver las que hicimos'] };
+
 export function tarjetaPlan(p) {
   const mensual = p.recurrencia === 'mensual';
   return `<article class="plan" data-plan="${p.id}">
@@ -52,6 +55,7 @@ export function tarjetaPlan(p) {
     <p class="plan-frase">${limpiar(p.tagline)}</p>
     <ul>${(p.features || []).map((f) => `<li>${limpiar(f)}</li>`).join('')}</ul>
     <a class="btn ${p.destacado ? 'btn-lleno' : 'btn-linea'}" href="${linkWhatsapp(mensajePlan(p))}" target="_blank" rel="noopener">Quiero ${mensual ? 'este' : 'esta'}</a>
+    ${EJEMPLOS[p.id] ? `<a class="plan-ej" href="${EJEMPLOS[p.id][0]}">${EJEMPLOS[p.id][1]}</a>` : ''}
   </article>`;
 }
 

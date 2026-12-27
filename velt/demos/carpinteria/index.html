@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Página web para carpinterías por $40.000 | Demo de Veltic</title>
+<meta name="description" content="Así es una web de $40.000 hecha a medida: tus fotos, lo que hacés y un formulario que te deja la consulta armada en el WhatsApp. Probala con el nombre de tu negocio.">
+<meta name="theme-color" content="#1D45FE">
+<meta property="og:title" content="Así es una web de $40.000"><meta property="og:description" content="Tus fotos, lo que hacés y la consulta armada en tu WhatsApp. Probala con tu nombre."><meta property="og:image" content="https://veltic.netlify.app/demos/carpinteria/img/compartir.jpg"><meta property="og:type" content="website">
+<link rel="icon" href="/img/favicon-32.png">
+<link rel="preload" href="rf.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../veltic.css"><link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+<section class="tapa" id="arriba">
+  <header class="cab"><a class="marca" href="#arriba" data-nombre>Quebracho</a><nav aria-label="Secciones"><a href="#trabajos">Trabajos</a><a href="#hago">Qué hago</a></nav><a class="wa" href="#hueco">Pedir precio</a></header>
+  <div class="titulo"><h1 class="justo"><span>Entra</span><span>justo.</span></h1><p>Muebles a medida para el hueco que tenés.</p><a class="btn" href="#hueco">Contame tu hueco</a></div>
+  <div class="foto"><picture><source media="(min-width:900px)" srcset="img/tapa-ancha.webp" width="2000" height="1125"><img src="img/tapa.webp" alt="Mueble con cajones altos, hecho a la medida del bajo de una escalera" width="1080" height="1620" fetchpriority="high"></picture>
+    <svg class="cota chica" viewBox="0 0 1080 1620" aria-hidden="true"><g><path pathLength="1" d="M120 1236L790 722"/><path pathLength="1" d="M108 1220l24 32"/><path pathLength="1" d="M778 706l24 32"/><text x="439" y="957" text-anchor="middle" transform="rotate(-37.5 439 957)">3,03 m</text></g><g class="os"><path pathLength="1" d="M388 1484L1050 1434"/><path pathLength="1" d="M386 1464l3 40"/><path pathLength="1" d="M1048 1414l3 40"/><text x="725" y="1521" text-anchor="middle" transform="rotate(-4.3 725 1521)">2,07 m</text></g></svg><svg class="cota grande" viewBox="0 0 2000 1125" aria-hidden="true"><g><path pathLength="1" d="M1002 940L1749 343"/><path pathLength="1" d="M992 928l20 25"/><path pathLength="1" d="M1739 331l20 25"/><text x="1360" y="622" text-anchor="middle" transform="rotate(-38.6 1360 622)">3,03 m</text></g></svg></div>
+</section>
+<section class="obras" id="trabajos" aria-label="Trabajos">
+  <article style="--f:linear-gradient(90deg,#feef2a,#ffef2a,#ffec2a);--t:#17211F"><img src="img/mesa.webp" alt="Mesa de madera clara con dos bancos" width="920" height="1150" loading="lazy"><div><h2>Mesa y dos bancos</h2><p>1,90 por 0,86 m. Entran ocho y se guardan abajo.</p></div></article>
+  <article style="--f:linear-gradient(90deg,#f1f5e4,#ebf0e0,#e5e9da);--t:#17211F"><img src="img/nicho.webp" alt="Biblioteca con escritorio que ocupa la pared entera" width="920" height="1150" loading="lazy"><div><h2>Biblioteca con escritorio</h2><p>2,36 m, de pared a pared. No sobra ni un dedo.</p></div></article>
+  <article style="--f:linear-gradient(90deg,#f2ffec,#efffea,#ecffe7);--t:#17211F"><img src="img/rack.webp" alt="Rack bajo con puertas de varillas" width="920" height="1150" loading="lazy"><div><h2>Rack de varillas</h2><p>1,75 m, con lugar para la tele y todo lo demás.</p></div></article>
+</section>
+<section class="hago" id="hago"><h2>Qué hago</h2><div class="justo lista"><button type="button">Escaleras</button><button type="button">Placares</button><button type="button">Cocinas</button><button type="button">Bibliotecas</button><button type="button">Escritorios</button></div></section>
+<section class="hueco" id="hueco">
+  <div class="caja"><svg id="plano" viewBox="0 0 400 400" role="img" aria-label="Dibujo del hueco con sus medidas"></svg></div>
+  <form id="form" novalidate><h2>Contame tu hueco</h2>
+    <label class="que">Qué necesitás<select id="tipo"><option>Un mueble bajo escalera</option><option>Un placar</option><option>Una cocina</option><option>Una biblioteca</option><option>Un escritorio o una mesa</option><option>Otra cosa</option></select></label>
+    <div class="medidas"><label>Ancho<span><input id="an" type="number" inputmode="numeric" min="20" max="600" value="240"> cm</span></label><label>Alto<span><input id="al" type="number" inputmode="numeric" min="20" max="400" value="170"> cm</span></label><label>Fondo<span><input id="pr" type="number" inputmode="numeric" min="10" max="200" value="60"> cm</span></label></div>
+    <button class="btn" type="submit">Mandar por WhatsApp</button></form>
+</section>
+</main>
+<footer><p class="nom" data-nombre>Quebracho</p><p>Los muebles y las medidas son de ejemplo. En la tuya van tus fotos y tus trabajos.</p><a class="btn" data-quiero target="_blank" rel="noopener" href="https://wa.me/5493515460263">Quiero esta web</a><p class="firma">Demo hecha a medida por <a href="/">Veltic</a>.</p></footer>
+<script type="module" src="carpinteria.js"></script>
+</body></html>
