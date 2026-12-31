@@ -5,7 +5,7 @@ export function formatearPrecio(numero) {
 }
 
 // WhatsApp de Veltic. Para Argentina wa.me necesita 54 + 9 + área + número.
-export const WHATSAPP = '5493515460263';
+export const WHATSAPP = '5493518510134';
 
 export function linkWhatsapp(mensaje) {
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensaje)}`;

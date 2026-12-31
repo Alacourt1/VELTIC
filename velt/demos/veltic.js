@@ -1,5 +1,5 @@
 // Barra de Veltic para las demos: el visitante pone el nombre de su negocio y lo ve en toda la web.
-const WHATSAPP = '5493515460263';
+const WHATSAPP = '5493518510134';
 const V = '<svg viewBox="0 0 680 590" aria-hidden="true"><path fill="#A9D4FF" d="M0 0H180L430 590H250Z"/><path fill="#fff" d="M500 0H680L430 590H250Z"/><g fill="#1D45FE" transform="translate(680 0) rotate(112.965)"><rect x="70" y="-2" width="30" height="96"/><rect x="178" y="-2" width="30" height="62"/><rect x="286" y="-2" width="30" height="96"/><rect x="394" y="-2" width="30" height="62"/></g></svg>';
 const url = new URL(location.href);
 const limpio = (t) => String(t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
